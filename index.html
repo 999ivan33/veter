@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок: Ураганы, смерчи, грозы — безопасность (8 класс)</title>
+<meta name="description" content="Интерактивный урок 8 класс: Ураганы, смерчи, грозы — безопасные действия" />
+<style>
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #2b6cb0;
+  --muted: #6b7280;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --glass: rgba(43,108,176,0.08);
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --gap: 14px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --max-width: 980px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:linear-gradient(180deg, var(--bg), #eef2f7);
+  color:#0f172a;
+  display:flex;
+  justify-content:center;
+  padding:18px;
+}
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  background:transparent;
+  display:grid;
+  gap:var(--gap);
+}
+
+/* Header / Progress */
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+.title{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.title h1{margin:0;font-size:1.05rem}
+.meta{color:var(--muted);font-size:0.88rem}
+
+/* Progress bar */
+.progress-wrap{flex:1;margin-left:12px;margin-right:12px}
+.progress {
+  width:100%;
+  height:14px;
+  background: #e6eef8;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress > i{
+  display:block;height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),#1e90ff);
+  transition:width .4s ease;
+}
+
+/* Stage nav */
+.stage-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stage-btn{
+  padding:8px 10px;border-radius:10px;background:var(--glass);border:none;color:var(--accent);
+  font-weight:600;font-size:.85rem;cursor:pointer;
+}
+.stage-btn[aria-current="true"]{background:var(--accent);color:#fff}
+.stage-btn:focus{outline:3px solid rgba(43,108,176,0.16)}
+
+/* Layout sections */
+.main{
+  display:grid;
+  gap:var(--gap);
+  grid-template-columns:1fr;
+}
+.stage{
+  display:none;
+}
+.stage.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Cards and content */
+.section { padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.8), var(--card)); box-shadow:var(--shadow); }
+.hint{color:var(--muted);font-size:0.9rem}
+.grid-2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){ .grid-2{grid-template-columns: 1fr 370px} }
+
+/* Timers area */
+.task{
+  margin-top:10px;padding:12px;border-radius:12px;background:#f9fbff;border:1px solid rgba(43,108,176,0.06);
+}
+.task-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.timer{
+  display:flex;align-items:center;gap:8px;font-weight:700;
+  padding:6px 10px;border-radius:999px;background:rgba(43,108,176,0.06); color:var(--accent)
+}
+.timer.warn{background:rgba(217,144,6,0.08);color:var(--warning)}
+.timer.danger{background:rgba(220,38,38,0.08);color:var(--danger)}
+.task.disabled{opacity:.45;pointer-events:none}
+
+/* Buttons */
+.btn{
+  background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;
+}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(43,108,176,0.12)}
+.btn:focus{outline:3px solid rgba(43,108,176,0.14)}
+
+/* Question styles */
+.options{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.option{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px dashed transparent;cursor:pointer}
+.option:hover{border-color:rgba(43,108,176,0.08)}
+.option input{transform:scale(1.1)}
+.match-row{display:flex;gap:8px;align-items:center}
+.select{padding:8px;border-radius:8px;border:1px solid #e6eef8;background:#fff}
+
+/* Order list & drag */
+.order-list{display:flex;flex-direction:column;gap:8px}
+.order-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;background:#fff;border:1px solid #eef4ff;cursor:grab}
+.order-controls{display:flex;gap:6px}
+.btn-small{padding:6px 8px;border-radius:8px;border:1px solid rgba(16,24,40,0.04);background:#fff;cursor:pointer}
+.order-item.dragging{opacity:.6}
+
+/* Fill in blanks */
+.fill-text{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fill-text input{padding:6px 10px;border-radius:8px;border:1px solid #e6eef8;min-width:80px}
+
+/* True/False */
+.tf{display:flex;gap:12px;align-items:center}
+
+/* Results */
+.results{display:flex;flex-direction:column;gap:10px}
+.stat{display:flex;justify-content:space-between;color:var(--muted)}
+
+/* Footer */
+.footer{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px}
+.small{font-size:0.86rem;color:var(--muted)}
+
+/* Accessibility focus */
+[tabindex]:focus{outline:3px solid rgba(43,108,176,0.12);border-radius:8px}
+
+/* Small helpers */
+.badge{padding:6px 8px;border-radius:999px;background:rgba(16,185,129,0.08);color:var(--success);font-weight:700;font-size:0.9rem}
+.center{text-align:center}
+.ok{color:var(--success)} .bad{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <!-- HEADER -->
+  <div class="header card" role="banner" aria-label="Шапка урока">
+    <div class="title">
+      <div class="emoji" aria-hidden="true" style="font-size:1.6rem">🌪️⚡🚨</div>
+      <div>
+        <h1 id="lessonTitle">Ураганы, смерчи, грозы — безопасные действия (8 класс)</h1>
+        <div class="meta">Интерактивный урок — узнаем, как вести себя при опасных погодных явлениях</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;min-width:220px">
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <div class="meta" style="text-align:right;font-size:.8rem" id="progressText">Этап 1 из 5</div>
+      </div>
+      <div style="min-width:120px;text-align:right">
+        <div class="meta">Лучший результат: <span id="bestScore">—</span></div>
+        <div class="meta">Попыток: <span id="attempts">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE TABS -->
+  <div class="card stage-tabs" role="navigation" aria-label="Навигация по этапам">
+    <button class="stage-btn" data-stage="intro" aria-current="true">1. Введение</button>
+    <button class="stage-btn" data-stage="theory">2. Теория</button>
+    <button class="stage-btn" data-stage="tasks">3. Задания</button>
+    <button class="stage-btn" data-stage="check">4. Проверка</button>
+    <button class="stage-btn" data-stage="results">5. Результаты</button>
+  </div>
+
+  <main class="main" role="main" aria-live="polite">
+    <!-- STAGE 1: INTRO -->
+    <section id="intro" class="stage active" tabindex="0" aria-labelledby="introTitle">
+      <div class="section">
+        <h2 id="introTitle">Введение — о чем урок 📚</h2>
+        <p class="hint">Тема урока: <strong>Ураганы, смерчи, грозы — безопасные действия</strong>. Целевая аудитория: <strong>8 класс</strong>.</p>
+        <p>Цели обучения:
+          <ul>
+            <li>Понять различия между циклонными явлениями и грозой.</li>
+            <li>Выучить простые практические правила безопасного поведения при урагане, смерче и грозе.</li>
+            <li>Закрепить знания интерактивными заданиями и получить обратную связь.</li>
+          </ul>
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <div class="card" style="flex:1;min-width:180px">
+            <strong>Ключевые акценты</strong>
+            <ol style="margin:8px 0;padding-left:18px;color:var(--muted)">
+              <li>Ураган = тропический циклон (над океаном)</li>
+              <li>Смерч = локальный вихрь (короткий, но очень сильный)</li>
+              <li>Гроза — источник молний и внезапных шквалов</li>
+            </ol>
+          </div>
+          <div class="card" style="flex:1;min-width:180px">
+            <strong>Статистика (ориентировочно)</strong>
+            <p class="meta" style="margin:8px 0">Каждый год сотни штормов приводят к потерям имущества — знание правил повышает шанс выжить и сохранить здоровье.</p>
+          </div>
+        </div>
+
+        <p style="margin-top:12px" class="hint"><strong>Дисклеймер:</strong> Информация образовательная — при реальной угрозе следуйте официальным оповещениям и указаниям спасательных служб.</p>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" data-goto="theory">Перейти к теории ➜</button>
+          <button class="btn ghost" data-goto="tasks">Перейти к заданиям (без теории)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: THEORY -->
+    <section id="theory" class="stage" tabindex="0" aria-labelledby="theoryTitle">
+      <div class="section grid-2">
+        <div>
+          <h2 id="theoryTitle">Теория — ключевые понятия и правила 🧭</h2>
+          <p class="hint">Ключевые понятия — коротко и ясно, чтобы запомнить.</p>
+
+          <dl aria-label="Ключевые понятия">
+            <dt><strong>Циклон</strong> 🌍</dt>
+            <dd class="meta">Обширная область пониженного давления; приносит облачность, ветер и осадки.</dd>
+
+            <dt><strong>Ураган / Тайфун</strong> 🌊</dt>
+            <dd class="meta">Тропический циклон над тёплым океаном с сильными ветрами и большим диаметром; в центре — "глаз".</dd>
+
+            <dt><strong>Смерч / Торнадо</strong> 🌪️</dt>
+            <dd class="meta">Локальный столб вращающегося воздуха, образующийся из грозового облака; очень высокие скорости ветра, короткая продолжительность.</dd>
+
+            <dt><strong>Гроза</strong> ⚡</dt>
+            <dd class="meta">Явление с молниями, громом и шквалистым ветром; опасна молниями и внезапными порывами ветра.</dd>
+          </dl>
+
+          <h3>Основные правила / принципы</h3>
+          <ol>
+            <li>Закрыть окна и двери; убрать с балкона предметы, которые может унести ветром.</li>
+            <li>Искать укрытие в прочном здании или подвале; не прятаться под одинокими деревьями.</li>
+            <li>Отключить электроприборы и газ при угрозе затопления или сильных повреждениях.</li>
+            <li>В автомобиле — остановиться в безопасном месте; остаться внутри при грозе.</li>
+            <li>При смерче — стараться уйти перпендикулярно движению в низину; если невозможно, лечь в канаве и прикрыть голову.</li>
+            <li>Всегда слушать официальные оповещения и инструкции служб спасения.</li>
+          </ol>
+
+          <div style="margin-top:10px">
+            <button class="btn" data-goto="tasks">Перейти к заданиям ➜</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Полезные памятки</h3>
+          <ul style="color:var(--muted)">
+            <li>Запомни: <strong>Ураган — большой</strong>, <strong>Смерч — маленький, но сильный</strong>.</li>
+            <li>Глаз урагана — временное спокойствие; шторм снова вернётся.</li>
+            <li>Если услышал сирены — немедленно следуй в укрытие.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAGE 3: TASKS -->
+    <section id="tasks" class="stage" tabindex="0" aria-labelledby="tasksTitle">
+      <div class="section">
+        <h2 id="tasksTitle">Интерактивные задания 📝 (6 типов)</h2>
+        <p class="hint">Каждое задание — своя карточка с таймером 60 секунд. Таймер стартует при первом взаимодействии.</p>
+
+        <!-- TASK 1: Single choice -->
+        <article class="task" id="task-1" role="region" aria-labelledby="t1title" data-task-type="single">
+          <div class="task-header">
+            <div>
+              <div id="t1title"><strong>Задание 1 — Одиночный выбор</strong> (1 балл)</div>
+              <div class="hint">Вопрос: Что такое смерч?</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div id="timer-1" class="timer" role="timer" aria-live="polite">60s</div>
+            </div>
+          </div>
+
+          <div class="options" role="list">
+            <label class="option" tabindex="0"><input type="radio" name="q1" value="A"> A: Очень сильный грозовой дождь</label>
+            <label class="option" tabindex="0"><input type="radio" name="q1" value="B"> B: Локальный вихрь воздуха, спускающийся из грозы (правильно)</label>
+            <label class="option" tabindex="0"><input type="radio" name="q1" value="C"> C: Медленно движущийся тёплый фронт</label>
+          </div>
+        </article>
+
+        <!-- TASK 2: Multiple choice -->
+        <article class="task" id="task-2" role="region" aria-labelledby="t2title" data-task-type="multiple">
+          <div class="task-header">
+            <div>
+              <div id="t2title"><strong>Задание 2 — Множественный выбор</strong> (1 балл)</div>
+              <div class="hint">Какие меры надо принять при приближении урагана? (Выберите все подходящие)</div>
+            </div>
+            <div id="timer-2" class="timer" role="timer">60s</div>
+          </div>
+
+          <div class="options" role="list">
+            <label class="option" tabindex="0"><input type="checkbox" name="q2" value="A"> A: Закрыть окна и убрать предметы с балкона (правильно)</label>
+            <label class="option" tabindex="0"><input type="checkbox" name="q2" value="B"> B: Держаться на берегу и смотреть на волны</label>
+            <label class="option" tabindex="0"><input type="checkbox" name="q2" value="C"> C: Отключить электричество и газ (правильно)</label>
+            <label class="option" tabindex="0"><input type="checkbox" name="q2" value="D"> D: Спрятаться под одиноким деревом</label>
+          </div>
+        </article>
+
+        <!-- TASK 3: Matching (selects) -->
+        <article class="task" id="task-3" role="region" aria-labelledby="t3title" data-task-type="match">
+          <div class="task-header">
+            <div>
+              <div id="t3title"><strong>Задание 3 — Сопоставление</strong> (1 балл)</div>
+              <div class="hint">Сопоставьте термин с определением</div>
+            </div>
+            <div id="timer-3" class="timer">60s</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+            <div class="match-row">
+              <div style="flex:1">Термин: <strong>Глаз урагана</strong></div>
+              <select class="select" data-match-id="1" aria-label="Глаз урагана выбор">
+                <option value="">— выбрать —</option>
+                <option value="a">a) область спокойствия в центре</option>
+                <option value="b">b) очень сильный дождь</option>
+                <option value="c">c) ураган над морем</option>
+              </select>
+            </div>
+
+            <div class="match-row">
+              <div style="flex:1">Термин: <strong>Торнадо</strong></div>
+              <select class="select" data-match-id="2" aria-label="Торнадо выбор">
+                <option value="">— выбрать —</option>
+                <option value="a">a) большой медленно движущийся циклон</option>
+                <option value="b">b) локальный вихрь из грозы</option>
+                <option value="c">c) грозовой фронт</option>
+              </select>
+            </div>
+
+            <div class="match-row">
+              <div style="flex:1">Термин: <strong>Гроза</strong></div>
+              <select class="select" data-match-id="3" aria-label="Гроза выбор">
+                <option value="">— выбрать —</option>
+                <option value="a">a) явление с молниями и громом</option>
+                <option value="b">b) тихая область урагана</option>
+                <option value="c">c) ураган над океаном</option>
+              </select>
+            </div>
+          </div>
+        </article>
+
+        <!-- TASK 4: Ordering -->
+        <article class="task" id="task-4" role="region" aria-labelledby="t4title" data-task-type="order">
+          <div class="task-header">
+            <div>
+              <div id="t4title"><strong>Задание 4 — Упорядочивание</strong> (1 балл)</div>
+              <div class="hint">Упорядочите последовательность действий при приближении смерча к дому (1 — самое первое)</div>
+            </div>
+            <div id="timer-4" class="timer">60s</div>
+          </div>
+
+          <div class="order-list" id="orderList" aria-label="Список действий для упорядочивания" style="margin-top:10px">
+            <div class="order-item" draggable="true" data-id="a" tabindex="0">
+              <div>Оставайтесь в доме / подвале</div>
+              <div class="order-controls">
+                <button class="btn-small" data-move="up" aria-label="вверх">▲</button>
+                <button class="btn-small" data-move="down" aria-label="вниз">▼</button>
+              </div>
+            </div>
+            <div class="order-item" draggable="true" data-id="b" tabindex="0">
+              <div>Перекройте окна и двери</div>
+              <div class="order-controls">
+                <button class="btn-small" data-move="up">▲</button>
+                <button class="btn-small" data-move="down">▼</button>
+              </div>
+            </div>
+            <div class="order-item" draggable="true" data-id="c" tabindex="0">
+              <div>Уйдите в низину или канаву, если не успеваете</div>
+              <div class="order-controls">
+                <button class="btn-small" data-move="up">▲</button>
+                <button class="btn-small" data-move="down">▼</button>
+              </div>
+            </div>
+            <div class="order-item" draggable="true" data-id="d" tabindex="0">
+              <div>Прикрыть голову и ждать прохождения</div>
+              <div class="order-controls">
+                <button class="btn-small" data-move="up">▲</button>
+                <button class="btn-small" data-move="down">▼</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TASK 5: Fill in blanks -->
+        <article class="task" id="task-5" role="region" aria-labelledby="t5title" data-task-type="fill">
+          <div class="task-header">
+            <div>
+              <div id="t5title"><strong>Задание 5 — Заполнение пропусков</strong> (1 балл)</div>
+              <div class="hint">Дополните фразу: «При грозе нельзя прятаться под ___, лучше находиться в ___»</div>
+            </div>
+            <div id="timer-5" class="timer">60s</div>
+          </div>
+
+          <div style="margin-top:10px" class="fill-text">
+            <span>При грозе нельзя прятаться под</span>
+            <input type="text" id="fill1" aria-label="пропуск 1" placeholder="(слово)">
+            <span>, лучше находиться в</span>
+            <input type="text" id="fill2" aria-label="пропуск 2" placeholder="(слово)">
+          </div>
+        </article>
+
+        <!-- TASK 6: True / False -->
+        <article class="task" id="task-6" role="region" aria-labelledby="t6title" data-task-type="tf">
+          <div class="task-header">
+            <div>
+              <div id="t6title"><strong>Задание 6 — Верно / Неверно</strong> (1 балл)</div>
+              <div class="hint">Утверждения — отметьте Верно или Неверно</div>
+            </div>
+            <div id="timer-6" class="timer">60s</div>
+          </div>
+
+          <div style="margin-top:10px" class="tf" role="group" aria-labelledby="t6title">
+            <div style="flex:1">
+              <div class="meta">1) Во время молнии безопасно держаться за металлическую трубу. </div>
+              <div style="display:flex;gap:8px;margin-top:6px">
+                <label class="option"><input type="radio" name="q6-1" value="true"> Верно</label>
+                <label class="option"><input type="radio" name="q6-1" value="false"> Неверно</label>
+              </div>
+            </div>
+            <div style="flex:1">
+              <div class="meta">2) При урагане лучше оставаться в центре глаза бури, если вы на лодке. </div>
+              <div style="display:flex;gap:8px;margin-top:6px">
+                <label class="option"><input type="radio" name="q6-2" value="true"> Верно</label>
+                <label class="option"><input type="radio" name="q6-2" value="false"> Неверно</label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" id="btnCheck">Проверить и перейти к этапу "Проверка" ➜</button>
+          <button class="btn ghost" id="btnSave">Сохранить прогресс</button>
+          <div class="hint" style="align-self:center">Автосохранение включено ✅</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: CHECK -->
+    <section id="check" class="stage" tabindex="0" aria-labelledby="checkTitle">
+      <div class="section">
+        <h2 id="checkTitle">Проверка знаний — результаты проверки</h2>
+        <div id="checkSummary" class="results" aria-live="polite">
+          <p class="hint">Нажмите «Вычислить результат», чтобы получить оценку и бонусы за скорость.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" id="computeBtn">Вычислить результат</button>
+            <button class="btn ghost" id="resetBtn">Сбросить ответы и таймеры</button>
+          </div>
+          <div id="scoreBox" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: RESULTS -->
+    <section id="results" class="stage" tabindex="0" aria-labelledby="resultsTitle">
+      <div class="section">
+        <h2 id="resultsTitle">Статистика и обратная связь 📊</h2>
+        <div id="finalResults" class="results" aria-live="polite">
+          <div class="stat"><div>Текущий счет:</div><div id="currentScore">—</div></div>
+          <div class="stat"><div>Баллы за задания (6 баллов):</div><div id="taskPoints">—</div></div>
+          <div class="stat"><div>Бонус за скорость:</div><div id="bonusPoints">—</div></div>
+          <div class="stat"><div>Общий балл:</div><div id="totalPoints" style="font-weight:800">—</div></div>
+          <div style="margin-top:12px" id="feedbackText"></div>
+
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button class="btn" data-goto="intro">Начать заново</button>
+            <button class="btn ghost" id="shareBtn">Сохранить результат в локале</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer card" role="contentinfo">
+    <div class="small">© Образовательный интерактив — тема: Ураганы, смерчи, грозы. Адаптировано для 8 класса. ❤️</div>
+    <div class="small">Состояние: <span id="stateInfo">Готов</span></div>
+  </div>
+</div>
+
+<script>
+/* ========== StorageManager ========== */
+const StorageManager = {
+  key: 'lesson_upr_2025_v1',
+  save(state){
+    try{
+      localStorage.setItem(this.key, JSON.stringify(state));
+      document.getElementById('stateInfo').textContent = 'Сохранено';
+    }catch(e){
+      console.warn('Storage error', e);
+      document.getElementById('stateInfo').textContent = 'Ошибка сохранения';
+    }
+  },
+  load(){
+    try{
+      const raw = localStorage.getItem(this.key);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){
+      console.warn('Load error', e); return null;
+    }
+  },
+  clear(){
+    localStorage.removeItem(this.key);
+    document.getElementById('stateInfo').textContent = 'Сброшено';
+  }
+};
+
+/* ========== TimerManager ========== */
+const TimerManager = (() => {
+  const TASKS = [1,2,3,4,5,6];
+  const defaultTime = 60;
+  let timers = {}; // {taskId:{remaining,intervalId,running}}
+  let onUpdate = ()=>{};
+  function init(){
+    const saved = StorageManager.load();
+    TASKS.forEach(id=>{
+      let remaining = defaultTime;
+      let running = false;
+      if(saved && saved.timers && typeof saved.timers[id] !== 'undefined'){
+        remaining = saved.timers[id].remaining;
+        running = saved.timers[id].running;
+      }
+      timers[id] = {remaining, intervalId:null, running};
+      updateDisplay(id);
+      if(running) start(id); // resume running timers if flagged
+    });
+  }
+  function saveState(){
+    const st = StorageManager.load() || {};
+    st.timers = {};
+    for(const k in timers){ st.timers[k] = {remaining: timers[k].remaining, running: timers[k].running}; }
+    StorageManager.save(st);
+  }
+  function start(taskId){
+    const t = timers[taskId];
+    if(!t) return;
+    if(t.running) return; // avoid multiple runs
+    t.running = true;
+    t.intervalId = setInterval(()=>{
+      t.remaining = Math.max(0, t.remaining - 1);
+      updateDisplay(taskId);
+      if(t.remaining <= 0){
+        stop(taskId);
+        markTaskExpired(taskId);
+      }
+    },1000);
+    saveState();
+  }
+  function stop(taskId){
+    const t = timers[taskId];
+    if(!t) return;
+    if(t.intervalId) clearInterval(t.intervalId);
+    t.intervalId = null;
+    t.running = false;
+    saveState();
+  }
+  function updateDisplay(taskId){
+    const el = document.getElementById('timer-'+taskId);
+    if(!el) return;
+    const rem = timers[taskId].remaining;
+    el.textContent = rem + 's';
+    el.classList.remove('warn','danger');
+    if(rem <= 10) el.classList.add('danger');
+    else if(rem <= 30) el.classList.add('warn');
+    // style disabled when 0
+    const taskEl = document.getElementById('task-'+taskId);
+    if(rem <= 0){ taskEl.classList.add('disabled'); }
+    else taskEl.classList.remove('disabled');
+    onUpdate(taskId, rem);
+  }
+  function markTaskExpired(taskId){
+    // visually dim and prevent interactions (handled by .disabled)
+    updateDisplay(taskId);
+    saveState();
+  }
+  function getRemaining(taskId){
+    return timers[taskId] ? timers[taskId].remaining : 0;
+  }
+  function setOnUpdate(fn){ onUpdate = fn; }
+  function toJSON(){
+    const out = {};
+    for(const k in timers) out[k] = {remaining:timers[k].remaining, running:timers[k].running};
+    return out;
+  }
+  return {init, start, stop, updateDisplay, getRemaining, setOnUpdate, toJSON, TASKS};
+})();
+
+/* ========== Navigation ========== */
+const Navigation = (() => {
+  const stages = ['intro','theory','tasks','check','results'];
+  let current = 'intro';
+  function goto(stage){
+    if(!stages.includes(stage)) return;
+    // hide all
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(stage);
+    if(el) el.classList.add('active');
+    current = stage;
+    updateProgress();
+    // focus first focusable element
+    el && el.focus();
+    // update tabs
+    document.querySelectorAll('.stage-btn').forEach(b=>{
+      b.setAttribute('aria-current', b.dataset.stage === stage ? 'true' : 'false');
+    });
+  }
+  function updateProgress(){
+    const idx = stages.indexOf(current);
+    const percent = Math.round(((idx+1)/stages.length)*100);
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('progressText').textContent = `Этап ${idx+1} из ${stages.length}`;
+  }
+  return {goto, updateProgress};
+})();
+
+/* ========== Scoring ========== */
+const Scoring = (() => {
+  const correctAnswers = {
+    1: 'B', // single
+    2: ['A','C'], // multiple
+    3: {1:'a',2:'b',3:'a'}, // match ids
+    4: ['b','a','c','d'], // desired order by data-id
+    5: {fill1: ['дерево','дерево.','под дерево'], fill2: ['здание','дом','укрытие']}, // acceptable lowercase
+    6: {q1: 'false', q2: 'false'} // true/false answers for q6-1 and q6-2
+  };
+
+  function evaluate(){
+    let score = 0;
+    let perTask = {};
+    // Task1 single
+    const t1 = document.querySelector('input[name="q1"]:checked');
+    perTask[1] = 0;
+    if(t1 && t1.value === correctAnswers[1]) { perTask[1]=1; score+=1; }
+
+    // Task2 multiple
+    perTask[2] = 0;
+    const checkboxes = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(i=>i.value);
+    const corr = correctAnswers[2];
+    // correct if selected set equals corr
+    const allSelected = new Set(checkboxes);
+    const allCorr = new Set(corr);
+    let equal = allSelected.size === allCorr.size && corr.every(v=>allSelected.has(v));
+    if(equal){ perTask[2]=1; score+=1; }
+
+    // Task3 matching
+    perTask[3]=0;
+    let mCorrect = true;
+    for(let i=1;i<=3;i++){
+      const sel = document.querySelector('select[data-match-id="'+i+'"]');
+      if(!sel || sel.value !== correctAnswers[3][i]) mCorrect=false;
+    }
+    if(mCorrect){ perTask[3]=1; score+=1; }
+
+    // Task4 ordering
+    perTask[4]=0;
+    const orderEls = Array.from(document.querySelectorAll('#orderList .order-item'));
+    const orderIds = orderEls.map(el=>el.dataset.id);
+    const desired = correctAnswers[4];
+    const same = orderIds.length===desired.length && orderIds.every((v,i)=>v===desired[i]);
+    if(same){ perTask[4]=1; score+=1; }
+
+    // Task5 fill
+    perTask[5]=0;
+    const f1 = (document.getElementById('fill1').value || '').trim().toLowerCase();
+    const f2 = (document.getElementById('fill2').value || '').trim().toLowerCase();
+    const ok1 = correctAnswers[5].fill1.some(a=>f1 === a);
+    const ok2 = correctAnswers[5].fill2.some(a=>f2 === a);
+    if(ok1 && ok2){ perTask[5]=1; score+=1; }
+
+    // Task6 tf
+    perTask[6]=0;
+    const a1 = document.querySelector('input[name="q6-1"]:checked');
+    const a2 = document.querySelector('input[name="q6-2"]:checked');
+    if(a1 && a2 && a1.value===correctAnswers[6].q1 && a2.value===correctAnswers[6].q2){ perTask[6]=1; score+=1; }
+
+    return {score, perTask};
+  }
+
+  function computeBonus(perTask){
+    // bonus for speed: count how many tasks finished before timer reached 0
+    let timely = 0;
+    for(let i=1;i<=6;i++){
+      if(TimerManager.getRemaining(i) > 0 && perTask[i] === 1) timely++;
+    }
+    let bonus=0;
+    if(timely === 6) bonus = 3;
+    else if(timely >=4) bonus = 2;
+    else if(timely >=2) bonus = 1;
+    return {timely, bonus};
+  }
+
+  return {evaluate, computeBonus};
+})();
+
+/* ========== Helpers: Drag & Drop with touch and move buttons ========== */
+function enableDragAndTouch(){
+  const list = document.getElementById('orderList');
+  let dragged = null;
+  function onDragStart(e){
+    dragged = e.target;
+    e.dataTransfer && e.dataTransfer.setData('text/plain', dragged.dataset.id);
+    dragged.classList.add('dragging');
+  }
+  function onDragEnd(e){
+    dragged && dragged.classList.remove('dragging');
+    dragged = null;
+    saveAnswers(); // persist order
+  }
+  function onDragOver(e){
+    e.preventDefault();
+    const afterEl = getDragAfterElement(list, e.clientY);
+    const dragging = document.querySelector('.dragging');
+    if(!dragging) return;
+    if(afterEl == null) list.appendChild(dragging);
+    else list.insertBefore(dragging, afterEl);
+  }
+  function getDragAfterElement(container, y){
+    const draggableElements = [...container.querySelectorAll('.order-item:not(.dragging)')];
+    return draggableElements.reduce((closest, child)=>{
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height/2;
+      if(offset < 0 && offset > closest.offset) return {offset, element: child};
+      return closest;
+    }, {offset: Number.NEGATIVE_INFINITY}).element;
+  }
+  // add listeners
+  list.querySelectorAll('.order-item').forEach(it=>{
+    it.addEventListener('dragstart', onDragStart);
+    it.addEventListener('dragend', onDragEnd);
+    // touch support: emulate drag by swap on touchmove
+    it.addEventListener('touchstart', (ev)=>{
+      ev.stopPropagation();
+      dragged = ev.currentTarget;
+      dragged.classList.add('dragging');
+    }, {passive:true});
+    it.addEventListener('touchmove', (ev)=>{
+      ev.preventDefault();
+      const touch = ev.touches[0];
+      const afterEl = getDragAfterElement(list, touch.clientY);
+      if(afterEl == null) list.appendChild(dragged);
+      else list.insertBefore(dragged, afterEl);
+    }, {passive:false});
+    it.addEventListener('touchend', (ev)=>{ if(dragged){ dragged.classList.remove('dragging'); dragged=null; saveAnswers(); } });
+  });
+  list.addEventListener('dragover', onDragOver);
+  // move buttons
+  list.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-move]');
+    if(!btn) return;
+    const item = btn.closest('.order-item');
+    if(!item) return;
+    if(btn.dataset.move === 'up'){
+      const prev = item.previousElementSibling;
+      if(prev) list.insertBefore(item, prev);
+    } else {
+      const next = item.nextElementSibling;
+      if(next) list.insertBefore(next, item);
+    }
+    saveAnswers();
+  });
+}
+
+/* ========== Event wiring, autosave, restore ========== */
+function saveAnswers(){
+  const state = StorageManager.load() || {};
+  // answers
+  state.answers = {};
+  // q1
+  const q1 = document.querySelector('input[name="q1"]:checked');
+  state.answers.q1 = q1 ? q1.value : null;
+  // q2
+  state.answers.q2 = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(i=>i.value);
+  // match selects
+  state.answers.match = {};
+  document.querySelectorAll('select[data-match-id]').forEach(s=> state.answers.match[s.dataset.matchId] = s.value);
+  // order
+  state.answers.order = Array.from(document.querySelectorAll('#orderList .order-item')).map(el=>el.dataset.id);
+  // fill
+  state.answers.fill1 = document.getElementById('fill1').value;
+  state.answers.fill2 = document.getElementById('fill2').value;
+  // tf
+  const tfa = document.querySelector('input[name="q6-1"]:checked');
+  const tfb = document.querySelector('input[name="q6-2"]:checked');
+  state.answers.tf1 = tfa ? tfa.value : null;
+  state.answers.tf2 = tfb ? tfb.value : null;
+  // timers
+  state.timers = TimerManager.toJSON();
+  StorageManager.save(state);
+}
+
+function restoreAnswers(){
+  const st = StorageManager.load();
+  if(!st || !st.answers) return;
+  // q1
+  if(st.answers.q1){
+    const el = document.querySelector('input[name="q1"][value="'+st.answers.q1+'"]');
+    if(el) el.checked = true;
+  }
+  // q2
+  if(Array.isArray(st.answers.q2)){
+    document.querySelectorAll('input[name="q2"]').forEach(i=> i.checked = st.answers.q2.includes(i.value));
+  }
+  // match
+  if(st.answers.match){
+    for(const id in st.answers.match){
+      const sel = document.querySelector('select[data-match-id="'+id+'"]');
+      if(sel) sel.value = st.answers.match[id];
+    }
+  }
+  // order
+  if(Array.isArray(st.answers.order)){
+    const list = document.getElementById('orderList');
+    st.answers.order.forEach(id=>{
+      const el = list.querySelector('.order-item[data-id="'+id+'"]');
+      if(el) list.appendChild(el);
+    });
+  }
+  // fill
+  if(st.answers.fill1) document.getElementById('fill1').value = st.answers.fill1;
+  if(st.answers.fill2) document.getElementById('fill2').value = st.answers.fill2;
+  // tf
+  if(st.answers.tf1) {
+    const el = document.querySelector('input[name="q6-1"][value="'+st.answers.tf1+'"]');
+    if(el) el.checked = true;
+  }
+  if(st.answers.tf2) {
+    const el = document.querySelector('input[name="q6-2"][value="'+st.answers.tf2+'"]');
+    if(el) el.checked = true;
+  }
+}
+
+/* ========== Autostart timers on first interaction ========== */
+function watchAutoStart(){
+  // list of interactive selectors by task
+  const mapping = {
+    1: '#task-1 .option, #task-1 input',
+    2: '#task-2 .option, #task-2 input',
+    3: '#task-3 select',
+    4: '#task-4 .order-item, #task-4 .btn-small',
+    5: '#task-5 input',
+    6: '#task-6 input'
+  };
+  Object.entries(mapping).forEach(([taskId, selector])=>{
+    const el = document.querySelectorAll(selector);
+    el.forEach(node=>{
+      const startHandler = (e)=>{
+        TimerManager.start(taskId);
+        document.getElementById('task-'+taskId).classList.add('active-interaction');
+        // remove event listeners after first interaction to prevent multiple start calls
+        el.forEach(n=>n.removeEventListener('click', startHandler));
+        el.forEach(n=>n.removeEventListener('focus', startHandler));
+      };
+      node.addEventListener('click', startHandler);
+      node.addEventListener('focus', startHandler);
+      // touchstart fallback
+      node.addEventListener('touchstart', startHandler, {passive:true});
+    });
+  });
+}
+
+/* ========== UI bindings and buttons ========== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // initialize TimerManager
+  TimerManager.init();
+  TimerManager.setOnUpdate(()=>{ /* placeholder */ });
+  // navigation buttons
+  document.querySelectorAll('[data-goto]').forEach(btn=>{
+    btn.addEventListener('click', ()=> Navigation.goto(btn.dataset.goto));
+  });
+  document.querySelectorAll('.stage-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> Navigation.goto(btn.dataset.stage));
+  });
+  // enable drag drop
+  enableDragAndTouch();
+  // restore previous answers
+  restoreAnswers();
+
+  // wire input change events to autosave and update state
+  document.querySelectorAll('input, select').forEach(el=>{
+    el.addEventListener('change', ()=> { saveAnswers(); });
+    el.addEventListener('input', ()=> { saveAnswers(); });
+  });
+
+  // save button
+  document.getElementById('btnSave').addEventListener('click', ()=> {
+    saveAnswers();
+    alert('Прогресс сохранён в LocalStorage ✅');
+  });
+
+  // check & compute
+  document.getElementById('btnCheck').addEventListener('click', ()=> { Navigation.goto('check'); });
+  document.getElementById('computeBtn').addEventListener('click', ()=>{
+    const res = Scoring.evaluate();
+    const bonus = Scoring.computeBonus(res.perTask);
+    const total = res.score + bonus.bonus;
+    // show results
+    document.getElementById('taskPoints').textContent = res.score + ' / 6';
+    document.getElementById('bonusPoints').textContent = bonus.bonus + ' (выполнено вовремя: ' + bonus.timely + ')';
+    document.getElementById('totalPoints').textContent = total + ' / 9';
+    document.getElementById('currentScore').textContent = total;
+    // feedback
+    let grade = '';
+    const pct = Math.round((total/9)*100);
+    if(pct === 100) grade = 'Отлично! Материал полностью усвоен 🎉';
+    else if(pct >= 75) grade = 'Хорошо — рекомендуется повторение отдельных тем 👍';
+    else if(pct >= 50) grade = 'Требуется повторение материала 🔄';
+    else grade = 'Необходимо заново изучить тему ❗';
+    document.getElementById('feedbackText').textContent = grade;
+    // save attempts & best
+    const st = StorageManager.load() || {};
+    st.stats = st.stats || {attempts:0,best:0,times:[]};
+    st.stats.attempts++;
+    st.stats.times.push({score: total, date: new Date().toISOString()});
+    if(total > st.stats.best) st.stats.best = total;
+    StorageManager.save(st);
+    updateStatsUI();
+    Navigation.goto('results');
+  });
+
+  // reset
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if(!confirm('Сбросить все ответы и таймеры?')) return;
+    // clear inputs
+    document.querySelectorAll('input').forEach(i=>{
+      if(i.type === 'radio' || i.type === 'checkbox') i.checked = false;
+      else i.value = '';
+    });
+    document.querySelectorAll('select').forEach(s=> s.value = '');
+    // reset order to default
+    const order = ['a','b','c','d']; // initial set as in HTML, but ensure order
+    const list = document.getElementById('orderList');
+    order.forEach(id=>{
+      const el = list.querySelector('.order-item[data-id="'+id+'"]');
+      if(el) list.appendChild(el);
+    });
+    // reset timers
+    StorageManager.clear();
+    location.reload();
+  });
+
+  // share (store in local)
+  document.getElementById('shareBtn').addEventListener('click', ()=>{
+    saveAnswers();
+    alert('Результат сохранён в локальном хранилище. Можно открыть позже.');
+  });
+
+  // watch autostart
+  watchAutoStart();
+
+  // persist autosave regularly
+  setInterval(()=>{ saveAnswers(); }, 3000);
+
+  // update stats UI on load
+  updateStatsUI();
+
+  // start listening to timer updates to refresh UI (progress in header)
+  TimerManager.setOnUpdate((taskId, remaining)=>{
+    // optionally reflect aggregate state
+  });
+
+  // attach per-interaction start: for keyboard navigation, start when focus enters the task container
+  document.querySelectorAll('.task').forEach(task=>{
+    task.addEventListener('focusin', (e)=>{
+      const id = task.id.split('-')[1];
+      TimerManager.start(id);
+    });
+  });
+
+  // accessibility: keyboard to move between stages via left/right arrows
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight'){
+      // next stage
+      const tabs = Array.from(document.querySelectorAll('.stage-btn'));
+      const cur = tabs.findIndex(t=> t.getAttribute('aria-current')==='true');
+      if(cur >= 0 && cur < tabs.length-1) tabs[cur+1].click();
+    } else if(e.key === 'ArrowLeft'){
+      const tabs = Array.from(document.querySelectorAll('.stage-btn'));
+      const cur = tabs.findIndex(t=> t.getAttribute('aria-current')==='true');
+      if(cur > 0) tabs[cur-1].click();
+    }
+  });
+
+  // initialize autostart handlers for drag items too
+  document.querySelectorAll('#orderList .order-item').forEach(it=>{
+    it.addEventListener('mousedown', ()=> TimerManager.start(4));
+    it.addEventListener('touchstart', ()=> TimerManager.start(4), {passive:true});
+  });
+
+  // update progress initially
+  Navigation.updateProgress();
+});
+
+/* ========== Update stats UI ========== */
+function updateStatsUI(){
+  const st = StorageManager.load();
+  if(!st || !st.stats){ document.getElementById('bestScore').textContent = '—'; document.getElementById('attempts').textContent = '0'; return; }
+  document.getElementById('bestScore').textContent = (st.stats.best || 0) + ' / 9';
+  document.getElementById('attempts').textContent = st.stats.attempts || 0;
+}
+
+/* ========== Persist timer states when page unloads ========== */
+window.addEventListener('beforeunload', ()=>{
+  saveAnswers();
+});
+
+/* ========== Save answers on many events (clicks etc) ========== */
+document.addEventListener('click', (e)=> {
+  // start timer when clicking options, selects already handled
+  const opt = e.target.closest('.option');
+  if(opt){
+    const task = opt.closest('.task');
+    if(task){
+      const id = task.id.split('-')[1];
+      TimerManager.start(id);
+    }
+  }
+  // whenever clicking, save state shortly after
+  setTimeout(saveAnswers, 100);
+});
+
+/* ========== Helper when timers started/stopped should be saved ========== */
+(function hookTimerSave(){
+  // periodically save timers to storage
+  setInterval(()=>{
+    const st = StorageManager.load() || {};
+    st.timers = TimerManager.toJSON();
+    StorageManager.save(st);
+  }, 2000);
+})();
+
+/* ========== Expose minimal API for debugging (optional) ========== */
+window.__lesson = {
+  StorageManager, TimerManager, Navigation, Scoring
+};
+</script>
+</body>
+</html>
